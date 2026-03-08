@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<!-- contact.html exists at contact.html for the dedicated form page -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashutosh Tripathi — Between Systems</title>
+  <meta name="description" content="Portfolio of Ashutosh Tripathi — AI Engineer, researcher, and explorer of systems." />
+  <meta property="og:title" content="Ashutosh Tripathi — Between Systems" />
+  <meta property="og:description" content="A quiet journey through the work and thinking of Ashutosh Tripathi." />
+
+  <!--
+    ════════════════════════════════════════════════════════
+    If you are reading this, you found the first layer.
+    Most people never look here.
+
+    "Every system reveals its structure to those who
+     are willing to look beneath the surface."
+
+    There is another layer deeper.
+    You will know it when you find it.
+
+    — A.T.
+    ════════════════════════════════════════════════════════
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.37/bundled/lenis.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Ink trail canvas ── -->
+  <canvas id="ink-canvas"></canvas>
+
+  <!-- ── Loader ── -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-line"></div>
+      <span class="loader-text">間</span>
+    </div>
+  </div>
+
+  <!-- ── Cursor ── -->
+  <div id="cursor"></div>
+
+  <!-- ── Floating Scene Nav ── -->
+  <nav id="scene-nav" aria-label="Section navigation">
+    <div class="nav-track"></div>
+    <button class="nav-dot active" data-target="arrival" title="Arrival">
+      <span class="nav-dot-label">Arrival</span>
+    </button>
+    <button class="nav-dot" data-target="identity" title="Identity">
+      <span class="nav-dot-label">Identity</span>
+    </button>
+    <button class="nav-dot" data-target="work" title="Work">
+      <span class="nav-dot-label">Work</span>
+    </button>
+    <button class="nav-dot" data-target="research" title="Research">
+      <span class="nav-dot-label">Research</span>
+    </button>
+    <button class="nav-dot" data-target="archive" title="Archive">
+      <span class="nav-dot-label">Archive</span>
+    </button>
+    <button class="nav-dot" data-target="mindgraph" title="Mind">
+      <span class="nav-dot-label">Mind</span>
+    </button>
+    <button class="nav-dot" data-target="philosophy" title="Philosophy">
+      <span class="nav-dot-label">Philosophy</span>
+    </button>
+    <button class="nav-dot" data-target="contact" title="Contact">
+      <span class="nav-dot-label">Contact</span>
+    </button>
+  </nav>
+
+  <!-- ── Easter egg hint (barely visible) ── -->
+  <div id="hint-bar">
+    <span>↑↑↓↓←→←→</span>
+  </div>
+
+  <!-- ══════════ SCENE 1: ARRIVAL ══════════ -->
+  <section id="arrival" class="scene scene-arrival">
+    <div class="hero-image-wrap">
+      <img src="hero.png" alt="Landscape" class="hero-img" id="heroImg" loading="eager" />
+      <div class="hero-overlay"></div>
+      <!-- Grain texture -->
+      <div class="hero-grain"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-label reveal-up">— 間 —</p>
+      <h1 class="hero-name reveal-up">Ashutosh<br/><em>Tripathi</em></h1>
+      <p class="hero-sub reveal-up">Exploring systems<br/>and the structures within them</p>
+    </div>
+    <div class="scroll-indicator reveal-up">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 2: IDENTITY ══════════ -->
+  <section id="identity" class="scene scene-identity">
+    <div class="identity-layout">
+      <div class="identity-left">
+        <div class="identity-visual">
+          <div class="identity-shape"></div>
+          <div class="vertical-text">ASHUTOSH TRIPATHI</div>
+        </div>
+      </div>
+      <div class="identity-right">
+        <p class="section-label reveal-fade">About / 私について</p>
+        <h2 class="identity-heading reveal-up">
+          I study patterns<br/>inside complex systems.
+        </h2>
+        <div class="identity-divider reveal-fade"></div>
+        <p class="identity-body reveal-fade">
+          Artificial intelligence. Security systems. Computation. Blockchain.
+          I build things at the intersection of logic and exploration —
+          where the behaviour of systems reveals something unexpected.
+        </p>
+        <p class="identity-body reveal-fade" style="margin-top:1.5rem;">
+          Currently completing B.Tech in Computer Science. Previously at Samsung PRISM.
+          Always seeking the next unknown architecture to understand.
+        </p>
+        <div class="identity-tags reveal-fade">
+          <span class="tag">AI &amp; ML</span>
+          <span class="tag">Cybersecurity</span>
+          <span class="tag">Blockchain</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">Systems</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 3: WORK ══════════ -->
+  <section id="work" class="scene scene-work">
+    <div class="work-header">
+      <p class="section-label reveal-fade">Work / 作品</p>
+      <h2 class="work-title reveal-up">Selected Projects</h2>
+    </div>
+    <div class="work-grid" id="workGrid">
+      <div class="work-tile reveal-tile" data-project="ai-intrusion">
+        <div class="tile-image-wrap"><div class="tile-image tile-ai-intrusion"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">AI · Cybersecurity</p>
+          <h3 class="tile-title">AI Intrusion Detection System</h3>
+          <p class="tile-sub">Real-time anomaly detection in SDN networks using deep learning.</p>
+          <a class="tile-link" href="project.html?id=ai-intrusion">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="smart-contract-auditor">
+        <div class="tile-image-wrap"><div class="tile-image tile-blockchain"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">Blockchain · AI</p>
+          <h3 class="tile-title">Atrax Smart Contract Auditor</h3>
+          <p class="tile-sub">Automated vulnerability scanner for Ethereum smart contracts.</p>
+          <a class="tile-link" href="project.html?id=smart-contract-auditor">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="gesture-cursor">
+        <div class="tile-image-wrap"><div class="tile-image tile-cv"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">Computer Vision · HCI</p>
+          <h3 class="tile-title">Gesture Cursor Control</h3>
+          <p class="tile-sub">Control your computer with hand gestures via webcam using MediaPipe.</p>
+          <a class="tile-link" href="project.html?id=gesture-cursor">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="chess">
+        <div class="tile-image-wrap"><div class="tile-image tile-chess"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">AI · Game Dev</p>
+          <h3 class="tile-title">AI Powered Chess Game</h3>
+          <p class="tile-sub">Chess engine with Minimax + Alpha-Beta pruning at multiple skill levels.</p>
+          <a class="tile-link" href="project.html?id=chess">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="smart-city">
+        <div class="tile-image-wrap"><div class="tile-image tile-city"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">AI · Systems</p>
+          <h3 class="tile-title">Smart City Management System</h3>
+          <p class="tile-sub">Autonomous city resource optimisation using ML and IoT sensors.</p>
+          <a class="tile-link" href="project.html?id=smart-city">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="amalfi">
+        <div class="tile-image-wrap"><div class="tile-image tile-amalfi"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">Computer Vision</p>
+          <h3 class="tile-title">AmaLfi SVG Camera</h3>
+          <p class="tile-sub">Live camera feed converted to SVG vector art using edge detection.</p>
+          <a class="tile-link" href="project.html?id=amalfi">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="diabetes">
+        <div class="tile-image-wrap"><div class="tile-image tile-health"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">HealthTech · ML</p>
+          <h3 class="tile-title">Diabetes Monitoring Platform</h3>
+          <p class="tile-sub">ML-powered platform predicting blood glucose trends with insights.</p>
+          <a class="tile-link" href="project.html?id=diabetes">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="os">
+        <div class="tile-image-wrap"><div class="tile-image tile-os"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">Systems Programming</p>
+          <h3 class="tile-title">Building an Operating System</h3>
+          <p class="tile-sub">A bare-metal OS kernel written in C and x86 Assembly — bootloader to shell.</p>
+          <a class="tile-link" href="project.html?id=os">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="contract-gen">
+        <div class="tile-image-wrap"><div class="tile-image tile-contractgen"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">Blockchain · AI</p>
+          <h3 class="tile-title">Smart Contract Generator</h3>
+          <p class="tile-sub">AI-powered tool generating Solidity contracts from natural language.</p>
+          <a class="tile-link" href="project.html?id=contract-gen">View Project →</a>
+        </div>
+      </div>
+      <div class="work-tile reveal-tile" data-project="webcam">
+        <div class="tile-image-wrap"><div class="tile-image tile-webcam"></div></div>
+        <div class="tile-info">
+          <p class="tile-category">Computer Vision · Accessibility</p>
+          <h3 class="tile-title">WebCam Mouse Cursor</h3>
+          <p class="tile-sub">Touchless mouse control via head tracking for hands-free computing.</p>
+          <a class="tile-link" href="project.html?id=webcam">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 4: RESEARCH ══════════ -->
+  <section id="research" class="scene scene-research">
+    <div class="research-header">
+      <p class="section-label reveal-fade">Research / 研究</p>
+      <h2 class="research-title reveal-up">Experience</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-track"></div>
+      <div class="timeline-item reveal-timeline">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2024</span>
+          <h3 class="timeline-role">Research Intern</h3>
+          <p class="timeline-org">Samsung PRISM</p>
+          <p class="timeline-desc">Applied machine learning research in collaboration with Samsung's innovation program. Contributed to active research pipelines and internal AI prototypes.</p>
+          <div class="timeline-tags"><span>Machine Learning</span><span>AI Research</span><span>Python</span></div>
+        </div>
+      </div>
+      <div class="timeline-item reveal-timeline">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2024</span>
+          <h3 class="timeline-role">Machine Learning Intern</h3>
+          <p class="timeline-org">Teachnook</p>
+          <p class="timeline-desc">Developed and deployed predictive ML models for educational analytics platforms. Built data pipelines improving student performance prediction.</p>
+          <div class="timeline-tags"><span>Scikit-learn</span><span>TensorFlow</span><span>Flask</span></div>
+        </div>
+      </div>
+      <div class="timeline-item reveal-timeline">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="timeline-year">2023</span>
+          <h3 class="timeline-role">Web Development Intern</h3>
+          <p class="timeline-org">Quaron Tech</p>
+          <p class="timeline-desc">Full-stack development for client projects. Shipped multiple production web applications with React, Node.js, and REST APIs.</p>
+          <div class="timeline-tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 5: ARCHIVE (CREDENTIALS) ══════════ -->
+  <section id="archive" class="scene scene-archive">
+    <div class="archive-header">
+      <p class="section-label reveal-fade">Archive / 記録</p>
+      <div class="archive-header-row">
+        <h2 class="archive-title reveal-up">Credentials</h2>
+        <a href="#" class="archive-download reveal-fade" id="downloadBtn" onclick="return false;" title="Resume PDF">
+          <span>Download Resume</span>
+          <span class="dl-arrow">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Catalogue card -->
+    <div class="catalogue-card reveal-up">
+      <div class="catalogue-spine">
+        <span>ASHUTOSH TRIPATHI · RECORD OF WORK · 2024</span>
+      </div>
+      <div class="catalogue-body">
+        <!-- Left column -->
+        <div class="catalogue-col">
+          <div class="catalogue-section">
+            <h3 class="catalogue-section-title">Languages</h3>
+            <div class="skill-row">
+              <span class="skill-pill">Python</span><span class="skill-pill">C</span>
+              <span class="skill-pill">C++</span><span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">TypeScript</span><span class="skill-pill">Solidity</span>
+              <span class="skill-pill">x86 Assembly</span>
+            </div>
+          </div>
+          <div class="catalogue-section">
+            <h3 class="catalogue-section-title">AI &amp; Machine Learning</h3>
+            <div class="skill-row">
+              <span class="skill-pill">TensorFlow</span><span class="skill-pill">PyTorch</span>
+              <span class="skill-pill">Scikit-learn</span><span class="skill-pill">MediaPipe</span>
+              <span class="skill-pill">OpenCV</span><span class="skill-pill">LSTM</span>
+              <span class="skill-pill">CNN</span>
+            </div>
+          </div>
+          <div class="catalogue-section">
+            <h3 class="catalogue-section-title">Web &amp; APIs</h3>
+            <div class="skill-row">
+              <span class="skill-pill">React</span><span class="skill-pill">Next.js</span>
+              <span class="skill-pill">Node.js</span><span class="skill-pill">Flask</span>
+              <span class="skill-pill">REST APIs</span><span class="skill-pill">MongoDB</span>
+            </div>
+          </div>
+          <div class="catalogue-section">
+            <h3 class="catalogue-section-title">Blockchain &amp; Security</h3>
+            <div class="skill-row">
+              <span class="skill-pill">Ethereum</span><span class="skill-pill">Solidity</span>
+              <span class="skill-pill">Web3.js</span><span class="skill-pill">SDN</span>
+              <span class="skill-pill">Static Analysis</span>
+            </div>
+          </div>
+          <div class="catalogue-section">
+            <h3 class="catalogue-section-title">Systems</h3>
+            <div class="skill-row">
+              <span class="skill-pill">Linux</span><span class="skill-pill">Kernel Dev</span>
+              <span class="skill-pill">Docker</span><span class="skill-pill">Networking</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="catalogue-col">
+          <div class="catalogue-section">
+            <h3 class="catalogue-section-title">Education</h3>
+            <div class="education-entry">
+              <p class="edu-degree">B.Tech — Computer Science &amp; Engineering</p>
+              <p class="edu-year">2022 — 2026</p>
+              <p class="edu-note">Specialisation in AI, Machine Learning, and Systems Design.</p>
+            </div>
+          </div>
+          <div class="catalogue-section">
+            <h3 class="catalogue-section-title">Certifications</h3>
+            <div class="cert-list">
+              <div class="cert-item"><span class="cert-dot"></span>Samsung PRISM Research Program</div>
+              <div class="cert-item"><span class="cert-dot"></span>Machine Learning — Teachnook</div>
+              <div class="cert-item"><span class="cert-dot"></span>Blockchain Development</div>
+              <div class="cert-item"><span class="cert-dot"></span>Cybersecurity Fundamentals</div>
+            </div>
+          </div>
+          <div class="catalogue-section">
+            <h3 class="catalogue-section-title">Focus Areas</h3>
+            <div class="focus-grid">
+              <div class="focus-item">Artificial Intelligence</div>
+              <div class="focus-item">Cybersecurity</div>
+              <div class="focus-item">Blockchain Systems</div>
+              <div class="focus-item">Computer Vision</div>
+              <div class="focus-item">Systems Programming</div>
+              <div class="focus-item">Human–Computer Interaction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 6: MIND GRAPH ══════════ -->
+  <section id="mindgraph" class="scene scene-mindgraph">
+    <div class="mindgraph-header">
+      <p class="section-label reveal-fade">Mind / 思考</p>
+      <h2 class="mindgraph-title reveal-up">The Network Within</h2>
+      <p class="mindgraph-sub reveal-fade">Hover nodes to trace connections.</p>
+    </div>
+    <div class="mindgraph-wrap reveal-fade">
+      <svg id="mind-svg" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 7: PHILOSOPHY ══════════ -->
+  <section id="philosophy" class="scene scene-philosophy">
+    <div class="philosophy-inner">
+      <div class="philosophy-kanji reveal-fade">観</div>
+      <blockquote class="philosophy-quote reveal-up">
+        Systems reveal themselves<br/>only through careful observation.
+      </blockquote>
+      <p class="philosophy-sub reveal-fade">
+        Technology is not just tools.<br/>
+        It is the architecture of human intention.
+      </p>
+      <div class="philosophy-rule reveal-fade"></div>
+      <div class="quotes-carousel reveal-fade">
+        <p class="carousel-quote" id="carouselQuote">Every system has patterns. I study them.</p>
+        <div class="carousel-dots">
+          <span class="cdot active"></span>
+          <span class="cdot"></span>
+          <span class="cdot"></span>
+          <span class="cdot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SCENE 8: CONTACT ══════════ -->
+  <section id="contact" class="scene scene-contact">
+    <div class="contact-inner">
+      <p class="section-label reveal-fade">Contact / 連絡</p>
+      <h2 class="contact-name reveal-up">Ashutosh Tripathi</h2>
+      <p class="contact-desc reveal-fade">Open to research collaborations, engineering roles,<br/>and interesting conversations about systems.</p>
+      <div class="contact-links reveal-up">
+        <a href="contact.html" class="contact-link" style="border-bottom: 1px solid var(--grey-light);">
+          <span class="contact-link-label">Full Contact Page</span>
+          <span class="contact-link-arrow">→</span>
+        </a>
+        <a href="https://github.com/regerah" target="_blank" class="contact-link">
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="https://linkedin.com/in/ashutosh-tripathi" target="_blank" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+      </div>
+      <div class="contact-footer reveal-fade">
+        <span>間 — Between Systems</span>
+        <span id="footer-code">© 2024 Ashutosh Tripathi</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ MA BREATHING OVERLAY ══════════ -->
+  <div id="ma-overlay"></div>
+
+  <!-- ══════════ EASTER EGG: QUOTE MODAL ══════════ -->
+  <div id="quote-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-kanji">間</div>
+      <p class="modal-quote" id="modalQuoteText"></p>
+      <button class="modal-close" id="modalClose">— Close —</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

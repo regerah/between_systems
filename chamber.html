@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>間の部屋 — The Space Between</title>
+  <!-- Deliberately vague title -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!--
+    ════════════════════════════════════════════════════════
+
+    You found the second layer.
+
+    Not many people make it here.
+
+    This room exists because I believe that a portfolio
+    is not just a collection of finished things.
+    It is also a record of what is being thought about.
+
+    What you see here is not polished.
+    It was not meant to be.
+
+    間 (Ma) — the meaningful emptiness between.
+    This is that space.
+
+    — Ashutosh Tripathi
+
+    ════════════════════════════════════════════════════════
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    :root {
+      --old-paper: #F0EAD6;
+      --ink-brown: #2C1A0E;
+      --ink-faded: #5C4033;
+      --stain: rgba(139, 90, 43, 0.12);
+      --tear: #E8DFC8;
+      --accent: #8B6914;
+      --font-serif: 'Noto Serif', Georgia, serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      background: #1a1007;
+      cursor: default;
+    }
+
+    #ch-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Main chamber wrapper ── */
+    #chamber {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 3rem 120px;
+      opacity: 0;
+    }
+
+    /* ── Paper pages ── */
+    .page {
+      background: var(--old-paper);
+      position: relative;
+      padding: 4rem 4rem 3rem;
+      margin-bottom: 4px;
+      overflow: hidden;
+    }
+
+    /* Tea stain effects */
+    .page::before {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: var(--stain);
+      pointer-events: none;
+    }
+
+    .page:nth-child(1)::before { width: 160px; height: 160px; top: -40px; right: 60px; }
+    .page:nth-child(3)::before { width: 100px; height: 100px; bottom: 20px; left: -20px; }
+    .page:nth-child(5)::before { width: 200px; height: 120px; top: 30px; right: -30px; border-radius: 60% 40%; }
+
+    /* Torn top edge on first page */
+    .page-torn {
+      clip-path: polygon(
+        0% 2%, 3% 0%, 7% 1.5%, 12% 0%, 18% 2%, 24% 0.5%,
+        31% 1.8%, 38% 0%, 44% 1.2%, 50% 0%, 56% 1.5%,
+        63% 0%, 70% 2%, 77% 0.5%, 84% 1.8%, 91% 0%,
+        97% 1.2%, 100% 0%, 100% 100%, 0% 100%
+      );
+      padding-top: 5rem;
+    }
+
+    /* ── Typography ── */
+    .ch-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-brown);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .ch-subheading {
+      font-family: var(--font-hand);
+      font-size: 0.9rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 2.5rem;
+      display: block;
+    }
+
+    .ch-body {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 2;
+      color: var(--ink-faded);
+    }
+
+    .ch-body + .ch-body { margin-top: 1.25rem; }
+
+    /* Handwritten annotations */
+    .annotation {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      color: var(--accent);
+      transform: rotate(-1.5deg);
+      display: block;
+      margin: 1.5rem 0;
+      line-height: 1.6;
+    }
+
+    .annotation.right {
+      text-align: right;
+      transform: rotate(0.8deg);
+    }
+
+    /* Fragment blocks — like torn notes */
+    .fragment {
+      border-left: 2px solid var(--accent);
+      padding: 1rem 0 1rem 2rem;
+      margin: 2.5rem 0;
+      background: rgba(139, 105, 20, 0.04);
+    }
+
+    .fragment p {
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      color: var(--ink-brown);
+      line-height: 1.7;
+    }
+
+    /* Equation / code line in handwriting */
+    .equation {
+      font-family: var(--font-hand);
+      font-size: 1.1rem;
+      color: var(--ink-brown);
+      opacity: 0.6;
+      text-align: center;
+      padding: 1.5rem 0;
+      letter-spacing: 0.1em;
+    }
+
+    /* Horizontal line — ink stroke */
+    .ink-rule {
+      border: none;
+      border-top: 1px solid rgba(92,64,51,0.3);
+      margin: 2.5rem 0;
+    }
+
+    /* Chapter numbers */
+    .ch-number {
+      font-family: var(--font-hand);
+      font-size: 5rem;
+      color: rgba(44,26,14,0.07);
+      position: absolute;
+      bottom: 1.5rem;
+      right: 2rem;
+      line-height: 1;
+      font-weight: 600;
+    }
+
+    /* ── Page divider (blank space between pages) ── */
+    .page-gap { height: 2px; background: #1a1007; }
+
+    /* ── Return link ── */
+    .chamber-return {
+      text-align: center;
+      padding: 3rem 0 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chamber-return a {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      color: rgba(240,234,214,0.3);
+      text-decoration: none;
+      letter-spacing: 0.2em;
+      transition: color 0.4s;
+    }
+
+    .chamber-return a:hover { color: rgba(240,234,214,0.6); }
+
+    /* ── Ambient particles ── */
+    .dust {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      background: rgba(240,234,214,0.15);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient dust particles drawn here -->
+  <canvas id="ch-canvas"></canvas>
+
+  <div id="chamber">
+
+    <!-- ── PAGE 1: THE ENTRY ── -->
+    <div class="page page-torn">
+      <div class="ch-number">I</div>
+      <h1 class="ch-heading">間の部屋</h1>
+      <span class="ch-subheading">The Space Between · Private Notes</span>
+
+      <p class="ch-body">
+        You found this. That already says something about you.
+      </p>
+      <p class="ch-body">
+        Most people see the surface of a portfolio — the finished projects, the clean architecture diagrams, the polished category labels. Nobody sees the thinking underneath. The questions that don't have answers yet. The systems that are still half-understood.
+      </p>
+      <p class="ch-body">
+        This room is the space between the finished things.
+      </p>
+
+      <span class="annotation">— written on a slow Tuesday, when the code wasn't compiling</span>
+
+      <hr class="ink-rule" />
+
+      <p class="ch-body">
+        I've been thinking about the concept of 間 (Ma) — the Japanese idea of meaningful space. Not empty space. Meaningful empty space. The pause in music that gives notes their weight. The silence in conversation that says more than words. The blank margin in a painting that gives the subject room to exist.
+      </p>
+
+      <div class="fragment">
+        <p>
+          Does a system understand itself?<br/>
+          Can a network of rules become aware of the patterns it produces?<br/>
+          Is intelligence the system observing itself — or is it something else entirely?
+        </p>
+      </div>
+    </div>
+
+    <div class="page-gap"></div>
+
+    <!-- ── PAGE 2: THE QUESTIONS ── -->
+    <div class="page">
+      <div class="ch-number">II</div>
+      <h2 class="ch-heading">Things I don't know yet.</h2>
+      <span class="ch-subheading">Working questions · Ongoing · No answers</span>
+
+      <p class="ch-body">
+        I keep a running list of questions that I haven't been able to answer. Not because I haven't tried — but because I think they might be the kind of questions that take years.
+      </p>
+
+      <div class="fragment">
+        <p>
+          1. At what point does an algorithm become creative — or is creativity just optimisation we don't fully understand?
+        </p>
+      </div>
+
+      <div class="fragment">
+        <p>
+          2. Can a security system ever be truly complete? Or is it always a snapshot of known threats, forever behind the unknown ones?
+        </p>
+      </div>
+
+      <div class="fragment">
+        <p>
+          3. The more I learn about distributed systems, the more I suspect that consciousness might be one. But then — who is observing the observer?
+        </p>
+      </div>
+
+      <div class="fragment">
+        <p>
+          4. What would it mean to write software the way someone writes music — not just for it to work, but for it to feel right?
+        </p>
+      </div>
+
+      <span class="annotation right">these questions keep me working at 2am.</span>
+    </div>
+
+    <div class="page-gap"></div>
+
+    <!-- ── PAGE 3: THE MATHEMATICS ── -->
+    <div class="page">
+      <div class="ch-number">III</div>
+      <h2 class="ch-heading">On patterns.</h2>
+      <span class="ch-subheading">Fragments · Half-thoughts · In progress</span>
+
+      <p class="ch-body">
+        Every field I work in is the same thing wearing a different face.
+      </p>
+
+      <div class="equation">
+        Intelligence = Pattern Recognition(Pattern Recognition(data))
+      </div>
+
+      <p class="ch-body">
+        In AI: finding patterns in data.<br/>
+        In cybersecurity: finding patterns in anomalies.<br/>
+        In blockchain: enforcing patterns through code.<br/>
+        In computer vision: recognising patterns in light.
+      </p>
+
+      <p class="ch-body">
+        They all reduce to: <em>something looking at something else, and noticing a structure.</em>
+      </p>
+
+      <hr class="ink-rule" />
+
+      <p class="ch-body">
+        The OS project taught me more about abstraction than any AI paper. When you're working at the level of memory addresses and interrupt handlers, you see how every "high-level" concept is just a convenient fiction layered over extremely simple physics.
+      </p>
+
+      <span class="annotation">systems all the way down.</span>
+    </div>
+
+    <div class="page-gap"></div>
+
+    <!-- ── PAGE 4: ON BUILDING ── -->
+    <div class="page">
+      <div class="ch-number">IV</div>
+      <h2 class="ch-heading">Why I build things.</h2>
+      <span class="ch-subheading">Personal · Unfiltered</span>
+
+      <p class="ch-body">
+        Not to impress anyone. Not primarily, anyway.
+      </p>
+      <p class="ch-body">
+        I build things because the moment a system you designed starts behaving in a way you didn't expect — and then you understand why — is one of the best feelings I know. It means you've learned something that the system knew before you did.
+      </p>
+
+      <div class="fragment">
+        <p>
+          The chess engine surprised me when it started sacrificing pieces in ways I didn't program it to. It was just following the rules. But the emergent behaviour felt like personality. That moment stayed with me for days.
+        </p>
+      </div>
+
+      <p class="ch-body">
+        That's why I'm in this field. Not for the technology. For those moments where a system shows you something you didn't expect to see.
+      </p>
+
+      <hr class="ink-rule" />
+
+      <p class="ch-body">
+        Future directions I want to explore (private list, not polished):
+      </p>
+
+      <div class="fragment">
+        <p>
+          — Neuromorphic computing. Computing architectures that work like brains rather than von Neumann machines.<br/>
+          — Formally verified software. Can we mathematically prove a system is correct?<br/>
+          — Post-quantum cryptography. The cryptographic assumptions we rely on will break.<br/>
+          — Something combining computer vision and wearable tech. Not sure what yet.
+        </p>
+      </div>
+    </div>
+
+    <div class="page-gap"></div>
+
+    <!-- ── PAGE 5: THE NOTE ── -->
+    <div class="page">
+      <div class="ch-number">V</div>
+      <h2 class="ch-heading">To whoever found this.</h2>
+      <span class="ch-subheading">Closing note · Thank you for looking</span>
+
+      <p class="ch-body">
+        I hope you found something here worth the journey. This page doesn't appear in any navigation. There's no link to it. The only way to reach it is to know the code — which means you've either been paying close attention, or you're the kind of person who reads source code, which means you're probably the kind of person I'd want to work with.
+      </p>
+
+      <p class="ch-body">
+        If you're a recruiter or collaborator who made it here: now you know something most people don't. I think that's a reasonable filter.
+      </p>
+
+      <span class="annotation">— A.T., March 2024</span>
+
+      <hr class="ink-rule" />
+
+      <div class="equation" style="opacity: 0.4;">
+        観 · 間 · 侘び寂び
+      </div>
+
+      <p class="ch-body" style="text-align:center; margin-top:1.5rem; opacity:0.5;">
+        The room closes now.
+      </p>
+    </div>
+
+    <!-- ── Return ── -->
+    <div class="chamber-return">
+      <a href="index.html" id="returnLink">← Return to the surface</a>
+    </div>
+
+  </div>
+
+  <script>
+    // ── Ambient dust particles ──────────────────────────────────────────────
+    const canvas = document.getElementById("ch-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 60 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vy: -(Math.random() * 0.2 + 0.05),
+      vx: (Math.random() - 0.5) * 0.1,
+      alpha: Math.random() * 0.15 + 0.03,
+      r: Math.random() * 1.5 + 0.5,
+    }));
+
+    function drawDust() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(240, 234, 214, ${p.alpha})`;
+        ctx.fill();
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -2) { p.y = canvas.height + 2; p.x = Math.random() * canvas.width; }
+      });
+      requestAnimationFrame(drawDust);
+    }
+    drawDust();
+
+    // ── Entrance animation ──────────────────────────────────────────────────
+    window.addEventListener("load", () => {
+      const chamber = document.getElementById("chamber");
+      const pages = document.querySelectorAll(".page");
+
+      // Reveal chamber
+      gsap.to(chamber, { opacity: 1, duration: 0.8, delay: 0.3, ease: "power2.out" });
+
+      // Stagger pages in
+      gsap.from(pages, {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.25,
+        delay: 0.5,
+        ease: "power3.out",
+      });
+    });
+
+    // ── Return link ─────────────────────────────────────────────────────────
+    document.getElementById("returnLink")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      gsap.to("body", {
+        opacity: 0,
+        duration: 1,
+        ease: "power2.inOut",
+        onComplete: () => { window.location.href = "index.html"; },
+      });
+    });
+  </script>
+</body>
+</html>

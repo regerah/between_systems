@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details — Ashutosh Tripathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;1,300;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    :root {
+      --paper: #F4F1EC;
+      --ink: #1A1A1A;
+      --grey: #8A8A8A;
+      --grey-light: #D9D9D9;
+      --accent: #B89B72;
+      --font-serif: 'Noto Serif', Georgia, serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      cursor: none; /* Custom cursor */
+    }
+
+    /* ── Loader ── */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--paper);
+      z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 1s ease;
+    }
+    .loader-line {
+      width: 1px; height: 60px;
+      background: var(--ink);
+      animation: height-grow 1.4s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      transform-origin: top;
+    }
+    @keyframes height-grow { 0% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
+
+    /* ── Custom Cursor ── */
+    #cursor {
+      position: fixed; top: 0; left: 0;
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      mix-blend-mode: multiply;
+      transition: transform 0.2s, background 0.2s;
+    }
+    body.cursor-hover #cursor { transform: scale(3); background: var(--grey-light); }
+
+    /* ── Layout ── */
+    .project-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 5vw 100px;
+      opacity: 0; /* Wait for loader */
+    }
+
+    /* ── Header ── */
+    .project-header {
+      padding: 15vh 0 8vh;
+      border-bottom: 1px solid var(--grey-light);
+      margin-bottom: 5rem;
+      position: relative;
+    }
+
+    .project-back {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--grey);
+      text-decoration: none;
+      text-transform: uppercase;
+      position: absolute;
+      top: 6vh; left: 0;
+      transition: color 0.3s;
+    }
+    .project-back:hover { color: var(--accent); }
+
+    .project-category {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Meta Grid ── */
+    .project-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      padding-top: 2rem;
+    }
+
+    .meta-block span {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--grey);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .meta-block p {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    /* ── Hero Image ── */
+    .project-hero {
+      width: 100%;
+      height: 60vh;
+      background: var(--grey-light);
+      margin-bottom: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-hero-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      filter: grayscale(80%) contrast(1.1);
+      transition: filter 0.8s;
+    }
+    .project-hero:hover .project-hero-bg { filter: grayscale(0%) contrast(1); }
+
+    /* ── Content Text ── */
+    .project-content {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .project-lead {
+      font-size: 1.4rem;
+      line-height: 1.6;
+      font-style: italic;
+      color: var(--grey);
+      margin-bottom: 4rem;
+    }
+
+    .project-content h3 {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin: 4rem 0 1.5rem;
+      color: var(--ink);
+    }
+
+    .project-content p {
+      font-size: 0.95rem;
+      line-height: 2;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-note {
+      font-family: var(--font-hand);
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin: 3rem 0 3rem -2rem;
+      transform: rotate(-1deg);
+      border-left: 2px solid var(--accent);
+      padding-left: 1.5rem;
+    }
+
+    /* ── Architecture Diagram (CSS art placeholder) ── */
+    .architecture-box {
+      width: 100%;
+      padding: 3rem 0;
+      border-top: 1px dashed var(--grey-light);
+      border-bottom: 1px dashed var(--grey-light);
+      margin: 4rem 0;
+      text-align: center;
+      position: relative;
+    }
+    .architecture-box::after {
+      content: "ARCHITECTURE_DIAGRAM";
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--grey-light);
+      position: absolute; bottom: 1rem; right: 1rem;
+    }
+    .arch-node {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      padding: 1rem 2rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0.5rem;
+    }
+
+    /* ── Links ── */
+    .project-links {
+      margin-top: 6rem;
+      padding-top: 4rem;
+      border-top: 1px solid var(--ink);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .project-github {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+      position: relative;
+    }
+    .project-github::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+      background: var(--ink); transition: width 0.3s;
+    }
+    .project-github:hover::after { width: 100%; }
+
+    @media (max-width: 768px) {
+      .project-meta { grid-template-columns: 1fr; gap: 1.5rem; }
+      .project-note { margin-left: 0; }
+      .project-links { flex-direction: column; align-items: flex-start; gap: 2rem; }
+      body { cursor: auto; }
+      #cursor { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div id="cursor"></div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-line"></div>
+  </div>
+
+  <div class="project-container" id="projectContainer">
+    <header class="project-header">
+      <a href="index.html#work" class="project-back">← Back to work</a>
+      <span class="project-category" id="pCat">Category</span>
+      <h1 class="project-title" id="pTitle">Project Title</h1>
+
+      <div class="project-meta">
+        <div class="meta-block"><span>Role</span><p id="pRole">Developer</p></div>
+        <div class="meta-block"><span>Timeline</span><p id="pTime">2024</p></div>
+        <div class="meta-block"><span>Tech Stack</span><p id="pTech">Technologies used</p></div>
+      </div>
+    </header>
+
+    <div class="project-hero">
+      <div class="project-hero-bg" id="pHero" style="background-color: var(--ink);"></div>
+    </div>
+
+    <article class="project-content">
+      <p class="project-lead" id="pLead">A single sentence thesis of what this project accomplished and why it matters in the context of systems.</p>
+
+      <h3>The Problem</h3>
+      <p id="pProblem">Detailed explanation of the problem space.</p>
+
+      <div class="project-note" id="pNote">Personal reflection on the hardest part of building this.</div>
+
+      <h3>The Approach</h3>
+      <p id="pApproach">How the problem was solved, technical decisions made, and trade-offs considered.</p>
+
+      <div class="architecture-box">
+        <div class="arch-node">Input</div> → <div class="arch-node">Processing Core</div> → <div class="arch-node">Output</div>
+      </div>
+
+      <h3>The Impact</h3>
+      <p id="pImpact">What the final result achieved.</p>
+
+      <div class="project-links" id="pLinks">
+        <!-- Injected via JS -->
+      </div>
+    </article>
+  </div>
+
+  <script>
+    // ── Cursor tracking ──
+    const cursor = document.getElementById("cursor");
+    let cx = 0, cy = 0, tx = 0, ty = 0;
+    window.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; });
+    (function anim() {
+      cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
+      if (cursor) { cursor.style.left = cx + "px"; cursor.style.top = cy + "px"; }
+      requestAnimationFrame(anim);
+    })();
+
+    // Hover effect
+    document.addEventListener("mouseover", (e) => {
+      if (e.target.closest("a, button")) document.body.classList.add("cursor-hover");
+    });
+    document.addEventListener("mouseout", (e) => {
+      if (e.target.closest("a, button")) document.body.classList.remove("cursor-hover");
+    });
+
+    // ── Project Data ──
+    const projectsData = {
+      "ai-intrusion": {
+        cat: "AI · Cybersecurity", title: "AI Intrusion Detection System", role: "Lead Developer", time: "2024",
+        tech: "Python, TensorFlow, SDN Architecture",
+        lead: "Securing Software-Defined Networks by teaching neural networks to flag protocol anomalies in real-time.",
+        problem: "Traditional network security relies on static rule-sets to identify threats. In dynamic SDN environments, rule-sets break down because network topologies change programmatically. We needed a system that could learn what 'normal' traffic feels like, rather than just memorising known bad traffic.",
+        note: "The hardest abstraction here was normalising protocol packets into a continuous vector space that a CNN could actually interpret without losing intent.",
+        approach: "Built a pipeline that captures live network flows, strips payloads for privacy, and feeds packet headers into a Deep Learning core trained on the NSL-KDD dataset. The resulting model can flag 0-day DDoS and probing attacks by recognizing statistical deviations rather than matching signatures.",
+        impact: "Achieved ~94% accuracy with sub-20ms inference time, proving that AI can run inline with network traffic without causing unacceptable latency.",
+        github: "https://github.com/regerah"
+      },
+      "smart-contract-auditor": {
+        cat: "Blockchain · AI", title: "Atrax Smart Contract Auditor", role: "Developer", time: "2023",
+        tech: "Solidity, Python, AST Parsing",
+        lead: "Automating the discovery of reentrancy and logic flaws in Ethereum smart contracts using static analysis.",
+        problem: "DeFi hacks cost billions annually. Most vulnerabilities, like reentrancy or integer overflows, are logically identical but obfuscated by variable names and contract structures. Manual auditing is unscalable.",
+        note: "Analysing code programmatically is entirely different from executing it. You have to build a mental map of every possible state the Ethereum Virtual Machine could reach.",
+        approach: "Developed 'Atrax', an automated scanner that parses Solidity code into an Abstract Syntax Tree (AST). It walks the tree looking for dangerous patterns—specifically tracking state changes that happen after external calls.",
+        impact: "Successfully flags common vulnerabilities in seconds, providing exact line-number warnings before a contract is ever deployed to mainnet.",
+        github: "https://github.com/regerah"
+      },
+      "gesture-cursor": {
+        cat: "Computer Vision · HCI", title: "Gesture Cursor Control", role: "Core Developer", time: "2022",
+        tech: "Python, OpenCV, MediaPipe, PyAutoGUI",
+        lead: "Removing the physical mouse barrier by translating hand kinematics directly into OS-level pointer commands.",
+        problem: "Accessibility in computing often requires expensive, custom hardware. We wanted to build a zero-hardware accessibility layer using just a standard webcam.",
+        note: "Handling jitter was a nightmare. A hand isn't stable in the air. I had to implement a Kalman filter just to make the cursor feel 'sticky' and usable.",
+        approach: "Leveraged Google's MediaPipe for blazing-fast 21-point hand landmark detection. Mapped the index finger tip to screen coordinates and used thumb-to-index pinch distance to trigger click events via PyAutoGUI.",
+        impact: "Created a fluid, touchless interface capable of dragging, dropping, and clicking with acceptable latency for daily web browsing.",
+        github: "https://github.com/regerah"
+      },
+      "chess": {
+        cat: "AI · Game Dev", title: "AI Powered Chess Game", role: "Developer", time: "2023",
+        tech: "Python, Pygame",
+        lead: "Writing a chess engine from scratch using classical AI search algorithms to understand deterministic game theory.",
+        problem: "I wanted to understand how machines 'think' in spaces with perfect information but massive branching factors (Shannon number).",
+        note: "The moment the AI sacrificed a knight for positional advantage—a move I didn't explicitly program—I realised the power of emergent behaviour from simple heuristics.",
+        approach: "Implemented a custom 2D chess board and ruleset in Python. Built the AI using the Minimax algorithm with Alpha-Beta pruning to evaluate future states efficiently. Added a custom piece-square evaluation function to give the AI positional 'intuition'.",
+        impact: "Resulted in a playable engine with distinct difficulty levels, capable of looking ahead 4-5 moves deep in under a second.",
+        github: "https://github.com/regerah"
+      },
+      "smart-city": {
+        cat: "AI · Systems", title: "Smart City Management", role: "Systems Architect", time: "2024",
+        tech: "Python, IoT Simulation, Data Engineering",
+        lead: "Simulating autonomous urban resource distribution based on predictive analytics.",
+        problem: "Cities are highly inefficient systems. Traffic lights, streetlights, and waste management operate on rigid timers rather than responding to real-time human density.",
+        note: "It's fascinating how urban infrastructure resembles memory paging in an OS—it's all about allocating scarce resources exactly when and where they're needed.",
+        approach: "Built a simulation engine modelling a city grid. Ingested simulated sensor data to train an ML model predicting traffic congestion and power usage spikes. The system autonomously alters traffic light cadences and grid routing logic.",
+        impact: "Demonstrated a theoretical 15% reduction in grid load peaks and 20% reduction in intersection idle time.",
+        github: "https://github.com/regerah"
+      },
+      "amalfi": {
+        cat: "Computer Vision", title: "AmaLfi SVG Camera", role: "Developer", time: "2023",
+        tech: "OpenCV, Python, SVG Generation",
+        lead: "Converting raw raster camera data into mathematical vector paths in real-time.",
+        problem: "Webcams output massive raster arrays (pixels). We wanted to stylise reality into vector coordinates (math) on the fly.",
+        note: "Raster image processing is easy. Translating those pixels into continuous mathematical paths that browsers can render efficiently is not.",
+        approach: "Used OpenCV to fetch webcam frames, applied Gaussian blurring and Canny edge detection. Then wrote a custom algorithm to trace contiguous edges and output them as SVG `<path>` elements.",
+        impact: "Creates a beautiful, live 'wireframe' view of reality that scales infinitely without losing resolution.",
+        github: "https://github.com/regerah"
+      },
+      "diabetes": {
+        cat: "HealthTech · ML", title: "Diabetes Monitoring Platform", role: "ML Engineer", time: "2024",
+        tech: "Scikit-Learn, Flask, React",
+        lead: "Predicting blood glucose trends to shift diabetes care from reactive to proactive.",
+        problem: "Patients often react to glucose spikes after they happen. Using historical data and current vitals, we can predict a spike before it occurs.",
+        note: "Working with medical data taught me how crucial it is to handle false negatives. An AI missing a critical event is far worse than it raising a false alarm.",
+        approach: "Trained predictive regression models on open-source diabetes datasets. Deployed the model via a Flask API connected to a clean, user-friendly frontend dashboard for patient monitoring.",
+        impact: "A proof-of-concept pipeline showing how ML can provide actionable forewarning for critical health metrics.",
+        github: "https://github.com/regerah"
+      },
+      "os": {
+        cat: "Systems", title: "Custom OS Kernel", role: "Developer", time: "2023",
+        tech: "C, x86 Assembly, QEMU",
+        lead: "Building a bare-metal operating system from the ground up to understand what happens underneath the browser.",
+        problem: "Modern developers are completely abstracted away from the hardware. I wanted to see what happens the moment the CPU powers on.",
+        note: "Writing a VGA text mode driver in C makes you appreciate every single letter you see printed on a screen forever after.",
+        approach: "Wrote a bootloader in assembly to transition from 16-bit real mode to 32-bit protected mode. Developed a custom kernel in C handling text rendering, keyboard interrupts, and basic memory management.",
+        impact: "Boots successfully in QEMU, drops to a custom shell, and echoes keyboard input back to the user.",
+        github: "https://github.com/regerah"
+      },
+      "contract-gen": {
+        cat: "Blockchain · AI", title: "Smart Contract Generator", role: "Full Stack", time: "2024",
+        tech: "Next.js, OpenAI API, Solidity",
+        lead: "Lowering the barrier to Web3 by translating natural language into deployable Solidity code.",
+        problem: "Writing secure Smart Contracts requires deep domain knowledge of Solidity and the EVM. It's a massive barrier to entry for standard developers.",
+        note: "Prompt engineering for code generation isn't about asking nicely; it's about constraining the LLM so aggressively that it can't output insecure patterns.",
+        approach: "Built a Next.js interface connected to LLM APIs with strict system prompts tailored for secure Solidity patterns (e.g. Checks-Effects-Interactions).",
+        impact: "Allows users to describe contract logic ('Create an ERC20 token capped at 1M') and receive auditable code instantly.",
+        github: "https://github.com/regerah"
+      },
+      "webcam": {
+        cat: "Computer Vision", title: "WebCam Mouse Cursor", role: "Developer", time: "2022",
+        tech: "Python, OpenCV, Haar Cascades",
+        lead: "Hands-free computer navigation using robust facial tracking.",
+        problem: "Expanding on the gesture cursor, this project aimed to provide control using only head movement, catering to severe motor impairments.",
+        note: "Lighting conditions break superficial computer vision completely. The system only became usable when I started normalising the exposure frames dynamically.",
+        approach: "Utilised Haar Cascade Classifiers to detect the bounding box of the user's face, mapping the centroid to the screen. Implemented blink detection for clicking.",
+        impact: "A completely hands-free interface requiring zero calibration.",
+        github: "https://github.com/regerah"
+      }
+    };
+
+    // ── Load Data ──
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = urlParams.get('id');
+    const project = projectsData[projectId];
+
+    if (project) {
+      document.getElementById("pCat").textContent = project.cat;
+      document.getElementById("pTitle").textContent = project.title;
+      document.getElementById("pRole").textContent = project.role;
+      document.getElementById("pTime").textContent = project.time;
+      document.getElementById("pTech").textContent = project.tech;
+      document.getElementById("pLead").textContent = project.lead;
+      document.getElementById("pProblem").textContent = project.problem;
+      document.getElementById("pNote").textContent = project.note;
+      document.getElementById("pApproach").textContent = project.approach;
+      document.getElementById("pImpact").textContent = project.impact;
+
+      if (project.github) {
+        document.getElementById("pLinks").innerHTML = `
+            <a href="${project.github}" target="_blank" class="project-github">
+              View on GitHub ↗
+            </a>
+        `;
+      }
+    } else {
+      document.getElementById("pTitle").textContent = "Project Not Found";
+    }
+
+    // ── Intro Animation ──
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loader");
+      gsap.to(loader, {
+        opacity: 0, duration: 0.8, delay: 0.5,
+        onComplete: () => {
+          loader.style.display = "none";
+          const container = document.getElementById("projectContainer");
+          gsap.to(container, { opacity: 1, duration: 0.8 });
+          gsap.from(".project-category, .project-title, .meta-block", {
+            y: 20, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power2.out"
+          });
+          gsap.from(".project-hero", {
+            scale: 0.98, opacity: 0, duration: 1, delay: 0.3, ease: "power2.out"
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
